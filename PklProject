@@ -1,0 +1,7 @@
+amends "pkl:Project"
+
+dependencies {
+  ["hk"] {
+    uri = "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0"
+  }
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#111315" />
+  <!-- Main horizontal scale beam -->
+  <rect x="16" y="42" width="96" height="14" rx="2" fill="#262b33" stroke="#c9cdd3" stroke-width="4" />
+  <!-- Fixed left jaw (top ID + bottom OD) -->
+  <path
+    d="M16 42V22l12 12v8M16 56v46l16-18V56Z"
+    fill="#1b1f24"
+    stroke="#2ca8a0"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <!-- Sliding carriage + right jaw -->
+  <path
+    d="M58 42V22l-12 12v8M58 56v46l-16-18V56Z"
+    fill="#1b1f24"
+    stroke="#2ca8a0"
+    stroke-width="5"
+    stroke-linejoin="round"
+  />
+  <!-- Digital LCD housing on slider -->
+  <rect x="46" y="36" width="44" height="26" rx="4" fill="#1b1f24" stroke="#c9cdd3" stroke-width="4" />
+  <!-- Orange LCD readout bar -->
+  <rect x="53" y="43" width="30" height="12" rx="2" fill="#c85a17" />
+  <!-- Tick marks along beam -->
+  <path
+    d="M96 42v6M104 42v6"
+    stroke="#2ca8a0"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+</svg>

@@ -1,0 +1,30 @@
+All Rights Reserved.
+
+Copyright (c) 2026 Jordan Bar
+
+1. What this covers. Unless explicitly noted otherwise in an individual file,
+   all original content under `src/content/`, `src/assets/`, and `public/`,
+   including blog posts, articles, recipes, designs, 3D models, diagrams,
+   schematics, code samples, and photographs, belongs to Jordan Bar.
+
+2. No license granted. Publishing this content, or making this repository
+   public, does not grant any license, expressly, by implication, or otherwise,
+   under any copyright, patent, trademark, trade secret, or other right. All
+   such rights are reserved, including the right to seek patent protection for
+   any invention described here.
+
+3. Not permitted without prior written permission:
+   - republishing, redistributing, or selling this content;
+   - creating adaptations or translations of it;
+   - using it to train, fine-tune, or evaluate machine-learning models, or
+     including it in datasets for those purposes.
+
+4. Always permitted: reading, linking, brief quotation with attribution, and
+   any other use allowed by law or by the terms of the service hosting this
+   repository.
+
+Projects described here that have their own repositories are licensed under the
+terms stated in those repositories.
+
+The underlying site template and theme code are licensed separately under the
+MIT License in `LICENSE`.

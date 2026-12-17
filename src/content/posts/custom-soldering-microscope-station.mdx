@@ -1,0 +1,54 @@
+---
+author: Jordan Bar
+pubDatetime: 2026-12-12T19:49:00-08:00
+modDatetime: 2026-12-12T22:59:00-08:00
+draft: false
+title: "No Kit Required: A Modular Soldering Microscope Held Together by Printed Mounts"
+tags:
+  - hardware
+  - cad
+  - 3d-printing
+  - soldering
+description: Part 1 of building a custom soldering microscope station—why I skipped all-in-one kits and designed four parametric parts to mate modular bench hardware.
+---
+
+import ModelViewer from "@/components/ModelViewer.astro";
+
+Pairing modular bench hardware—a heavy boom base (`50.0 mm` mounting bore), 4K hexagonal HDMI camera + 150X C-mount zoom lens, 56-LED ring light, and a 10" HDMI monitor—gives you pro-grade optics and ergonomics without buying a locked-in all-in-one kit. Bridging the mechanical mismatch between those off-the-shelf components takes four support-free PETG adapters, modeled parametrically in OpenSCAD.
+
+## Why Skip the Kit?
+
+- **Display & latency:** Integrated 5"–7" kit screens feel cramped for fine-pitch SMD rework, and USB-over-PC feeds add noticeable lag when chasing a solder joint live—whereas direct HDMI into a 10" monitor is instant.
+- **Stand rigidity & working clearance:** Cheap kit stands wobble whenever you bump the bench and crowd hot-air rework; a heavy boom base gives real mass and reach over larger PCBs.
+- **Modular upgrades:** Sourcing the sensor, 150X C-mount lens, 56-LED ring, and display separately lets you swap or repurpose any piece down the line instead of scrapping an entire integrated unit.
+
+## Architecture & Build
+
+Nothing in this stack shares a mounting standard: the boom ring is `50.0 mm` ID, the upper smooth lens barrel is `27.89 mm` OD (`14.57 mm` tall), the LED ring bore is `64.3 mm` ID, and the vertical chrome post is `25.0 mm` OD. Anchoring the head from the `48.0 mm` hexagonal camera body—and screwing the top cradle and lower LED cage together through the `50.0 mm` boom bore—keeps the central knurled zoom ring completely exposed inside a 3-strut open cage.
+
+![Exploded assembly of the microscope head adapters](../../assets/images/projects/microscope/000_assembly_microscope_iso_exploded.png)
+
+_Exploded stack: top retainer clip, hex camera cradle with male threads, and the lower open-cage LED mount._
+
+<ModelViewer
+  src="/models/microscope/head_threaded_pair.glb"
+  alt="Interactive 3D model of the two-piece threaded microscope head adapters"
+  caption="Interactive 3D preview: top hex cradle (orange) and lower open-cage LED mount (teal) poised to screw together through the boom bore."
+/>
+
+![Monitor post clamp and T-bar mount oriented for assembly](../../assets/images/projects/microscope/monitor_post_mount_assembled.png)
+
+_Split-clamp collar (`25.0 mm` post, `M4` pinch bolt) with a `70.0 mm` backward offset and `M6` slots for the monitor's U-bracket._
+
+## Unborked
+
+- **Anchor on the hex body, not the barrel:** The upper smooth barrel is only `14.57 mm` long. Hugging `16.0 mm` of the `48.0 mm` hexagonal camera body prevents rotation and leaves the zoom ring untouched.
+- **Why the printed threads jammed at first:** The top cradle and lower LED cage screw together through the boom ring using coarse `3.0 mm`-pitch printed threads. With only `0.40 mm` of total gap between the male and female threads, 3D-printed layers rubbed and bound tight; widening the gap to `0.90 mm` and beveling the starting edge let the two halves spin together smoothly by hand.
+- **Recessed `45°` snap-pockets + PETG:** Protruding clip teeth needed supports and snapped in stiff PLA. Switching the cradle to `1.5 mm` deep, `45°`-roofed recessed pockets and printing the top retainer clip in PETG (`2.2 mm` arms) made assembly tool-free and support-free.
+- **Automated geometry checks before printing:** Every CAD change is checked headlessly for watertight meshes, flat bed contact (`Z = 0`), and cross-section cutaways so thread or clearance bugs get caught before wasting filament.
+
+## Links & Takeaways
+
+- **Source & Files:** [github.com/ayashjorden/microscope-station-cad](https://github.com/ayashjorden/microscope-station-cad)
+- **Shared dimension file pays off:** Keeping all measured dimensions (`boom_bore_id`, `thread_clearance`, `M4`/`M6` pocket flats) in one place keeps standalone STLs and assembly cutaways in sync.
+- **Up next (Part 2):** Printing in PETG, test-fitting on the boom stand, and bench notes once the assembled station is photographed.

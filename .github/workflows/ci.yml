@@ -1,0 +1,29 @@
+name: CI
+"on":
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+  workflow_call: {}
+permissions:
+  contents: read
+jobs:
+  build:
+    name: Code standards & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup mise
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          install: true
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint and check formatting
+        run: pnpm lint && pnpm format:check
+      - name: Build the project
+        run: mise run build

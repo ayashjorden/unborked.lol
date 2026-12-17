@@ -1,0 +1,87 @@
+{
+  "B-Rep": {
+    "definition": "Boundary representation: a CAD solid model defined by exact geometric surfaces, edges, and vertices rather than triangle meshes.",
+    "aliases": ["B-rep"]
+  },
+  "CSG": {
+    "definition": "Constructive solid geometry: building 3D shapes by combining primitives with boolean union, difference, and intersection."
+  },
+  "FDM": {
+    "definition": "Fused deposition modeling: 3D printing by extruding melted thermoplastic filament layer by layer."
+  },
+  "STEP": {
+    "definition": "ISO 10303 standard CAD exchange format that preserves exact B-Rep curves and surfaces instead of faceted triangles.",
+    "caseSensitive": true
+  },
+  "PETG": {
+    "definition": "Glycol-modified PET filament: tougher, more flexible, and more heat-resistant than PLA for functional brackets."
+  },
+  "PLA": {
+    "definition": "Polylactic acid: stiff, easy-to-print biodegradable 3D-printing filament best suited for rigid prototypes at room temperature."
+  },
+  "ASA": {
+    "definition": "Acrylonitrile styrene acrylate: UV- and heat-resistant 3D-printing filament suited for outdoor or hot environments."
+  },
+  "STL": {
+    "definition": "Standard Tessellation Language: a faceted triangle-mesh 3D file format used as input by 3D-printer slicers.",
+    "aliases": ["STLs"]
+  },
+  "GLB": {
+    "definition": "Binary glTF 3D asset format that bundles mesh geometry, materials, and transforms into a single web-ready file."
+  },
+  "CGAL": {
+    "definition": "Computational Geometry Algorithms Library: the C++ geometry kernel OpenSCAD uses to evaluate CSG booleans and manifoldness."
+  },
+  "non-manifold": {
+    "definition": "Invalid 3D mesh geometry (such as edges shared by more than two faces or zero-thickness walls) that slicers cannot reliably print."
+  },
+  "C-mount": {
+    "definition": "Standard 1-inch (25.4 mm), 32 TPI threaded lens mount commonly used on machine-vision and microscope cameras."
+  },
+  "OpenCASCADE": {
+    "definition": "Open-source C++ B-Rep geometric modeling kernel used under the hood by build123d and FreeCAD."
+  },
+  "build123d": {
+    "definition": "Python-based parametric B-Rep CAD framework built on OpenCASCADE, offering native fillets, STEP exports, and programmatic geometry checks."
+  },
+  "SMD": {
+    "definition": "Surface-mount device: electronic components soldered directly onto PCB surface pads rather than through-hole leads."
+  },
+  "ID": {
+    "definition": "Inner diameter: the inside bore measurement of a ring, collar, or tube.",
+    "caseSensitive": true
+  },
+  "OD": {
+    "definition": "Outer diameter: the outside width measurement of a cylindrical shaft, barrel, or post."
+  },
+  "clevis": {
+    "definition": "A U-shaped mechanical bracket with aligned holes that accepts a pin or bolt to form a pivoting joint."
+  },
+  "FOC": {
+    "definition": "Field-oriented control: smooth, quiet brushless motor control that regulates torque and position via magnetic angle feedback."
+  },
+  "BLDC": {
+    "definition": "Brushless DC motor: an electronically commutated motor offering high efficiency, low wear, and precise torque control."
+  },
+  "IMU": {
+    "definition": "Inertial measurement unit: a sensor combining accelerometers and gyroscopes to measure orientation and motion."
+  },
+  "ToF": {
+    "definition": "Time-of-flight sensor: an optical distance sensor that measures how long emitted infrared light takes to reflect back."
+  },
+  "MCU": {
+    "definition": "Microcontroller unit: a compact single-chip computer combining a processor core, memory, and hardware peripherals."
+  },
+  "AWG": {
+    "definition": "American Wire Gauge: standardized wire-sizing system where lower numbers indicate thicker conductors."
+  },
+  "springback": {
+    "definition": "Elastic recovery of metal wire or sheet after bending, requiring intentional over-bending to hit the target angle."
+  },
+  "Pkl": {
+    "definition": "Apple's typed, programmable configuration language for validating structured config before emitting JSON, YAML, or code."
+  },
+  "mise": {
+    "definition": "Polyglot tool-version manager and task runner (formerly rtx) used to pin runtimes and standardize repo commands."
+  }
+}
