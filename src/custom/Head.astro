@@ -3,8 +3,33 @@
 // your own tags here: analytics, site verification, extra <meta> or
 // <link>, stylesheets. This file is yours: AstroPaper never changes it
 // after release.
+import config from "@/config";
+
 type Props = {
   title: string;
   description: string;
 };
+
+// Umami analytics: cookieless, stores no personal data. Paste the website
+// ID from Umami (Settings > Websites); while it is empty no tracker is
+// emitted. To self-host later, point UMAMI_SCRIPT at your instance's
+// /script.js. The reading events are sent from BodyEnd.astro.
+const UMAMI_SCRIPT = "https://cloud.umami.is/script.js";
+const UMAMI_WEBSITE_ID: string = "2a256768-8d53-498b-b0af-b544d2ddb91f";
+
+const umamiEnabled = import.meta.env.PROD && UMAMI_WEBSITE_ID !== "";
+const siteHost = new URL(config.site.url).hostname;
 ---
+
+{
+  umamiEnabled && (
+    <script
+      is:inline
+      defer
+      src={UMAMI_SCRIPT}
+      data-website-id={UMAMI_WEBSITE_ID}
+      data-domains={siteHost}
+      data-do-not-track="true"
+    />
+  )
+}

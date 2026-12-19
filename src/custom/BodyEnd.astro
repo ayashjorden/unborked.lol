@@ -3,3 +3,68 @@
 // or widgets here. This file is yours: AstroPaper never changes it
 // after release.
 ---
+
+<script>
+  // Reading metrics, sent as Umami custom events. Every call is a no-op
+  // until the tracker in Head.astro is enabled and loaded.
+  //   engaged-30s / engaged-120s / engaged-300s  time a post was on screen
+  //   read-end   the bottom of the post body scrolled into view
+  //   outbound   a link to another site was clicked
+  type EventData = Record<string, string | number>;
+  type UmamiWindow = Window & {
+    umami?: { track: (name: string, data?: EventData) => void };
+  };
+
+  // Seconds a post has been in a visible tab.
+  const ENGAGED_MILESTONES = [30, 120, 300];
+
+  const track = (name: string, data?: EventData) =>
+    (window as UmamiWindow).umami?.track(name, data);
+
+  let stopReadTracking: (() => void) | undefined;
+
+  function initReadTracking() {
+    stopReadTracking?.();
+    stopReadTracking = undefined;
+
+    const article = document.getElementById("article");
+    if (!article) return;
+
+    const pending = [...ENGAGED_MILESTONES];
+    let seconds = 0;
+    let reachedEnd = false;
+
+    const timer = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      seconds += 1;
+
+      if (pending.length > 0 && seconds >= pending[0]) {
+        track(`engaged-${pending.shift()}s`);
+      }
+
+      if (
+        !reachedEnd &&
+        article.getBoundingClientRect().bottom <= window.innerHeight
+      ) {
+        reachedEnd = true;
+        track("read-end", { seconds });
+      }
+
+      if (reachedEnd && pending.length === 0) window.clearInterval(timer);
+    }, 1000);
+
+    stopReadTracking = () => window.clearInterval(timer);
+  }
+
+  // Runs on first load and after every client-side navigation.
+  document.addEventListener("astro:page-load", initReadTracking);
+
+  document.addEventListener("click", event => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>(
+      "a[href]"
+    );
+    if (!link || !link.protocol.startsWith("http")) return;
+    if (link.host === window.location.host) return;
+    track("outbound", { url: link.host + link.pathname });
+  });
+</script>
