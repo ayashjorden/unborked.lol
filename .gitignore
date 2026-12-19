@@ -41,6 +41,7 @@ next.md
 # unpublished post drafts
 src/content/**/*.draft.md
 src/content/**/*.draft.mdx
+src/content/posts/_drafts/
 
 # local agent skills
 .agents/
