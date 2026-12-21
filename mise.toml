@@ -18,6 +18,7 @@ _.path = ["node_modules/.bin"]
 
 [shell_alias]
 start = "mise run dev"
+format = "mise run lint"
 
 [tasks.install]
 description = "Install JavaScript dependencies with pnpm"
@@ -57,12 +58,12 @@ depends = ["build"]
 run = "pnpm preview"
 
 [tasks.lint]
-description = "Run linters and formatting checks via hk"
-run = "hk check"
+description = "Run all linters and formatting checks on every file via hk"
+run = "hk check --all"
 
 [tasks.fix]
-description = "Auto-fix formatting and lint issues via hk"
-run = "hk fix"
+description = "Auto-fix formatting and lint issues on every file via hk"
+run = "hk fix --all"
 
 [tasks.format]
 description = "Format mise, Pkl, and Astro/TS files"
