@@ -35,6 +35,18 @@ jobs {
         run = "pnpm install --frozen-lockfile"
       }
       new Step {
+        // Dependabot edits the generated YAML, not the Pkl it comes from
+        name = "Check workflows match their Pkl templates"
+        run =
+          """
+          mise run --force gen-workflows
+          git diff --exit-code -- .github/workflows || {
+            echo "::error::Workflow YAML is out of sync with .github/workflows/pkl. Update the Pkl templates and run 'mise run gen'."
+            exit 1
+          }
+          """
+      }
+      new Step {
         name = "Lint and check formatting"
         run = "pnpm lint && pnpm format:check"
       }

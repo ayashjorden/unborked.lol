@@ -23,6 +23,13 @@ jobs:
           install: true
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: Check workflows match their Pkl templates
+        run: |-
+          mise run --force gen-workflows
+          git diff --exit-code -- .github/workflows || {
+            echo "::error::Workflow YAML is out of sync with .github/workflows/pkl. Update the Pkl templates and run 'mise run gen'."
+            exit 1
+          }
       - name: Lint and check formatting
         run: pnpm lint && pnpm format:check
       - name: Build the project
