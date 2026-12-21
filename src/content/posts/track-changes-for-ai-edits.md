@@ -12,9 +12,7 @@ description: I got tired of hopping between editor and browser to judge my agent
 
 Getting an agent to rewrite a sentence is easy. Deciding whether the new one is better is the slow part, and I was hopping between my editor and browser. **`astro-dev-ai-annotate`** moves that workflow onto the page: select text in your running Astro site, say what's wrong with it, and judge the results as if you're a reader.
 
-![Selecting a sentence on the page, asking an agent to change it, refining the result, then accepting it](../../assets/images/projects/astro-dev-ai-annotate/review-loop.gif)
-
-_Two rounds on an old recipe post, using a real agent. The waiting is cut._
+![Selecting a paragraph on the page, asking an agent to shorten it, refining the result, then accepting it](../../assets/images/projects/astro-dev-ai-annotate/review-loop.gif)
 
 ## Architecture
 
