@@ -24,13 +24,11 @@ const { src, alt, caption, autoRotate = true } = Astro.props;
       style="width: 100%; height: 360px; background-color: #111315;"
     ></model-viewer>
   </div>
-  {
-    caption && (
-      <figcaption class="text-foreground mt-2 text-center text-sm">
-        <em>{caption}</em>
-      </figcaption>
-    )
-  }
+  {caption && (
+    <figcaption class="text-foreground mt-2 text-center text-sm">
+      <em>{caption}</em>
+    </figcaption>
+  )}
 </figure>
 
 <script
