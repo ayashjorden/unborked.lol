@@ -25,7 +25,9 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 const homePath = getRelativeLocaleUrl(locale, "");
 ---
 
-<Layout>
+<Layout
+  title={`${config.site.title} | Hardware builds, homelab and software notes`}
+>
   <Header />
   <main
     id="main-content"
