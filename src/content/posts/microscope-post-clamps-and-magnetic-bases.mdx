@@ -1,0 +1,64 @@
+---
+author: Jordan Bar
+pubDatetime: 2026-12-26T11:20:00-08:00
+draft: false
+title: 'Two-Piece Post Clamps for the Microscope Stand'
+tags:
+  - hardware
+  - cad
+  - 3d-printing
+  - build123d
+  - soldering
+description: 'Part 3 of the soldering microscope build, adding two-piece hook-latched 25 mm post clamps and magnetic pucks for 1/4" NPT coolant arms in build123d.'
+---
+
+import ModelViewer from "@/components/ModelViewer.astro";
+
+After [building the initial microscope mounts](/posts/custom-soldering-microscope-station/) and [moving multi-part assemblies over to build123d](/posts/from-openscad-to-build123d/), I still needed a way to mount flexible `1/4"` NPT helping-hand gooseneck arms. When I bought the boom kit, I missed that its base plate is aluminum, which made my magnetic gooseneck base useless on the stand itself. Clamping the arms to the lower part of the `25 mm` vertical post keeps the base plate clear and lets the goosenecks reach across the work area. For steel bench plates, I also added a compact magnetic `1/4"` NPT puck.
+
+## Two-Piece Post Clamp
+
+Each clamp wraps around the `25 mm` post and stands `26 mm` tall, so three clamps stack in `78 mm` of column height.
+
+![Exploded view of the two-piece 25 mm boom-post clamp](../../assets/images/projects/microscope/001_post_clamp_exploded.png)
+
+_Exploded view of the clamp: front socket half in the foreground, 25.0 mm post proxy in the center, and rear half with the M4 bolt behind._
+
+Instead of two pinch bolts, one side of the clamp uses an L-shaped hook on the front half (`020_post_clamp_front`) that drops into a matching socket on the rear half (`021_post_clamp_rear`) with `0.25 mm` of clearance. Hooking that side lets a single `M4` bolt and captive hex nut on the opposite ear pull the whole collar shut.
+
+<ModelViewer
+  src="/models/microscope/post_clamp_pair.glb"
+  alt="Interactive 3D model of the two-piece 25 mm post clamp halves"
+  caption="Interactive 3D preview: front socket half (teal) and rear hook-socket half (orange)."
+/>
+
+The front half puts two horizontal `1/4"` NPT female sockets `90°` apart. Each socket has a relief notch cut into its bottom lip so cables or tubing routed through a hollow arm can exit straight down instead of kinking against the fitting face.
+
+![Horizontal cross-section cutaway at Z = 13.0 mm through the assembled post clamp](../../assets/images/projects/microscope/001_post_clamp_cutaway_z13.png)
+
+_Horizontal cutaway at Z = 13.0 mm: tapered 1/4" NPT threads with bottom wire notches, the 0.25 mm hook-socket clearance on the left, and the M4 bolt and captive nut on the right._
+
+## Magnetic Screw Base and Fit Coupon
+
+For arms that need to sit near a PCB rather than reach from the boom post, `010_magnetic_screw_base` puts the same `1/4"` NPT female socket into a compact bench puck with a fluted base for grip.
+
+![Cross-section cutaway at Y = 0 through the magnetic screw base](../../assets/images/projects/microscope/010_cutaway_y0.png)
+
+_Y = 0 cutaway of the magnetic base: 11.0 mm of tapered 1/4" NPT thread and 45-degree lead-in chamfer above a 4.0 mm solid floor._
+
+Four bottom pockets hold double-stacked `6×2 mm` magnets, sized with `0.20 mm` radial clearance and entry chamfers so first-layer squish doesn't block them.
+
+![Bottom view of the magnetic screw base showing four magnet pockets](../../assets/images/projects/microscope/010_base_bottom.png)
+
+## Unborked
+
+One helical thread cutter drives every bore, sweeping a tapered `18 TPI` `1/4"` NPT profile with `+0.30 mm` clearance and a lead-in chamfer. Reusing that same cutter across parts keeps the vertical puck bore, fit coupon, and angled clamp sockets identical.
+
+`tests/test_b123d.py` checks that every part is a single valid OpenCASCADE solid and tests for intersections across both assemblies (`6` tests passing). Paired with the cutaway renders from `scripts/render_b123d.py`, any clash between the hook arm, socket wall, or thread root shows up before slicing.
+
+Using the hook latch instead of a second pinch ear cuts hardware down to one `M4` bolt and nut per clamp.
+
+## Next on the Bench
+
+- Test-print `099_fit_coupon.3mf` to confirm the `+0.30 mm` `1/4"` NPT thread clearance and `6.20 mm` magnet pocket fit, then print the magnetic puck and three post-clamp pairs in PETG.
+- Earlier posts in this build: [Part 1 (OpenSCAD head and monitor mounts)](/posts/custom-soldering-microscope-station/) and [migrating CAD assemblies to build123d](/posts/from-openscad-to-build123d/).
